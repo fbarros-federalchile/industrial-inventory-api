@@ -6,46 +6,64 @@ RSpec.describe 'Products', type: :request do
   let(:product) { create(:product) }
 
   describe 'GET /products' do
-    it 'should get index' do
+    subject(:request) do
       get products_url, headers: headers, as: :json
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    it 'should get index' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Products listed')
       expect(json['data']).not_to be_nil
     end
   end
 
   describe 'GET /products/:id' do
-    it 'should show product' do
+    subject(:request) do
       get product_url(product), headers: headers, as: :json
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    it 'should show product' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Product details')
       expect(json['data']['id']).to eq(product.id)
     end
   end
 
   describe 'POST /products' do
+    let(:product_params) do
+      { product: { name: 'New Product', sku: 'SKU002', description: 'New description' } }
+    end
+
+    subject(:request) do
+      post products_url, params: product_params, headers: headers, as: :json
+    end
+
     it 'should create product' do
-      expect {
-        post products_url, params: { product: { name: 'New Product', sku: 'SKU002', description: 'New description' } }, headers: headers, as: :json
-      }.to change(Product, :count).by(1)
+      expect { request }.to change(Product, :count).by(1)
 
       expect(response).to have_http_status(:created)
-      json = JSON.parse(response.body)
       expect(json['message']).to eq('Product created')
       expect(json['data']['name']).to eq('New Product')
     end
   end
 
   describe 'PATCH /products/:id' do
-    it 'should update product' do
-      patch product_url(product), params: { product: { name: 'Updated Product' } }, headers: headers, as: :json
+    let(:product_params) do
+      { product: { name: 'Updated Product' } }
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    subject(:request) do
+      patch product_url(product), params: product_params, headers: headers, as: :json
+    end
+
+    it 'should update product' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Product updated')
 
       product.reload
@@ -54,17 +72,18 @@ RSpec.describe 'Products', type: :request do
   end
 
   describe 'DELETE /products/:id' do
-    it 'should destroy product' do
-      product_to_delete = create(:product)
-      
-      expect {
-        delete product_url(product_to_delete), headers: headers, as: :json
-      }.to change(Product, :count).by(-1)
+    let(:product_to_delete) { create(:product) }
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    it 'should destroy product' do
+      product_id = product_to_delete.id
+      
+      expect do
+        delete product_url(product_to_delete), headers: headers, as: :json
+      end.to change(Product, :count).by(-1)
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Product deleted')
+      expect(Product.find_by(id: product_id)).to be_nil
     end
   end
 end
-

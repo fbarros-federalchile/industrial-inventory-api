@@ -10,44 +10,59 @@ RSpec.describe 'Warehouses', type: :request do
   let(:warehouse) { create(:warehouse) }
 
   describe 'GET /warehouses' do
-    it 'should get index' do
+    subject(:request) do
       get warehouses_url, headers: operator_headers, as: :json
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    it 'should get index' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Warehouses listed')
       expect(json['data']).not_to be_nil
     end
   end
 
   describe 'GET /warehouses/:id' do
-    it 'should show warehouse' do
+    subject(:request) do
       get warehouse_url(warehouse), headers: operator_headers, as: :json
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    it 'should show warehouse' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Warehouse details')
       expect(json['data']['id']).to eq(warehouse.id)
     end
   end
 
   describe 'POST /warehouses' do
+    let(:warehouse_params) do
+      { warehouse: { name: 'New Warehouse', location: 'Sector 2' } }
+    end
+
     context 'with plant_manager role' do
+      subject(:request) do
+        post warehouses_url, params: warehouse_params, headers: plant_manager_headers, as: :json
+      end
+
       it 'should create warehouse' do
-        expect {
-          post warehouses_url, params: { warehouse: { name: 'New Warehouse', location: 'Sector 2' } }, headers: plant_manager_headers, as: :json
-        }.to change(Warehouse, :count).by(1)
+        expect { request }.to change(Warehouse, :count).by(1)
 
         expect(response).to have_http_status(:created)
-        json = JSON.parse(response.body)
         expect(json['message']).to eq('Warehouse created')
         expect(json['data']['name']).to eq('New Warehouse')
       end
     end
 
     context 'without plant_manager role' do
+      subject(:request) do
+        post warehouses_url, params: warehouse_params, headers: operator_headers, as: :json
+      end
+
       it 'should require plant_manager for create' do
-        post warehouses_url, params: { warehouse: { name: 'New Warehouse', location: 'Sector 2' } }, headers: operator_headers, as: :json
+        request
 
         expect(response).to have_http_status(:forbidden)
       end
@@ -55,11 +70,18 @@ RSpec.describe 'Warehouses', type: :request do
   end
 
   describe 'PATCH /warehouses/:id' do
-    it 'should update warehouse' do
-      patch warehouse_url(warehouse), params: { warehouse: { name: 'Updated Warehouse' } }, headers: plant_manager_headers, as: :json
+    let(:warehouse_params) do
+      { warehouse: { name: 'Updated Warehouse' } }
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    subject(:request) do
+      patch warehouse_url(warehouse), params: warehouse_params, headers: plant_manager_headers, as: :json
+    end
+
+    it 'should update warehouse' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Warehouse updated')
 
       warehouse.reload
@@ -68,26 +90,35 @@ RSpec.describe 'Warehouses', type: :request do
   end
 
   describe 'DELETE /warehouses/:id' do
-    it 'should destroy warehouse' do
-      warehouse_to_delete = create(:warehouse)
-      plant_manager
-      
-      expect {
-        delete warehouse_url(warehouse_to_delete), headers: plant_manager_headers, as: :json
-      }.to change(Warehouse, :count).by(-1)
+    let(:warehouse_to_delete) { create(:warehouse) }
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    it 'should destroy warehouse' do
+      plant_manager
+      warehouse_id = warehouse_to_delete.id
+
+      expect do
+        delete warehouse_url(warehouse_to_delete), headers: plant_manager_headers, as: :json
+      end.to change(Warehouse, :count).by(-1)
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Warehouse deleted')
+      expect(Warehouse.find_by(id: warehouse_id)).to be_nil
     end
   end
 
   describe 'POST /warehouses/:id/assign_manager' do
-    it 'should assign manager' do
-      post assign_manager_warehouse_url(warehouse), params: { user_id: supervisor.id }, headers: plant_manager_headers, as: :json
+    let(:params) do
+      { user_id: supervisor.id }
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    subject(:request) do
+      post assign_manager_warehouse_url(warehouse), params: params, headers: plant_manager_headers, as: :json
+    end
+
+    it 'should assign manager' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Manager assigned')
 
       warehouse.reload
@@ -96,29 +127,38 @@ RSpec.describe 'Warehouses', type: :request do
   end
 
   describe 'POST /warehouses/:id/assign_operator' do
-    it 'should assign operator' do
-      expect {
-        post assign_operator_warehouse_url(warehouse), params: { user_id: operator.id }, headers: plant_manager_headers, as: :json
-      }.to change(WarehouseAssignment, :count).by(1)
+    let(:params) do
+      { user_id: operator.id }
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    subject(:request) do
+      post assign_operator_warehouse_url(warehouse), params: params, headers: plant_manager_headers, as: :json
+    end
+
+    it 'should assign operator' do
+      expect { request }.to change(WarehouseAssignment, :count).by(1)
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Operator assigned')
     end
   end
 
   describe 'GET /warehouses/:id/stock' do
-    it 'should get stock for warehouse' do
+    before do
       warehouse.update!(manager: supervisor)
       create(:warehouse_assignment, warehouse: warehouse, user: operator)
+    end
 
+    subject(:request) do
       get stock_warehouse_url(warehouse), headers: operator_headers, as: :json
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    it 'should get stock for warehouse' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Stock for warehouse')
       expect(json['data']).not_to be_nil
     end
   end
 end
-

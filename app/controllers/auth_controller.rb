@@ -1,14 +1,6 @@
 class AuthController < Devise::SessionsController
   respond_to :json
 
-  def create
-    super
-  end
-
-  def destroy
-    super
-  end
-
   private
 
   def respond_with(resource, _opts = {})

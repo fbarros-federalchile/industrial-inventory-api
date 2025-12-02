@@ -6,5 +6,7 @@ class CreateWarehouseAssignments < ActiveRecord::Migration[8.1]
 
       t.timestamps
     end
+
+    add_index :warehouse_assignments, [:user_id, :warehouse_id], unique: true, name: 'index_warehouse_assignments_on_user_and_warehouse'
   end
 end

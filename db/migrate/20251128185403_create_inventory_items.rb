@@ -7,5 +7,7 @@ class CreateInventoryItems < ActiveRecord::Migration[8.1]
 
       t.timestamps
     end
+
+    add_index :inventory_items, [:warehouse_id, :product_id], unique: true, name: 'index_inventory_items_on_warehouse_and_product'
   end
 end

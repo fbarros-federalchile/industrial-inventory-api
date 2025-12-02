@@ -8,66 +8,76 @@ RSpec.describe 'Users', type: :request do
   let(:user) { create(:user) }
 
   describe 'GET /users' do
-    it 'should get index' do
+    subject(:request) do
       get users_url, headers: operator_headers, as: :json
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    it 'should get index' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Users listed')
       expect(json['data']).not_to be_nil
     end
   end
 
   describe 'GET /users/:id' do
-    it 'should show user' do
+    subject(:request) do
       get user_url(user), headers: operator_headers, as: :json
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    it 'should show user' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('User details')
       expect(json['data']['id']).to eq(user.id)
     end
   end
 
   describe 'POST /users' do
+    let(:user_params) do
+      {
+        user: {
+          email: 'newuser@mail.com',
+          full_name: 'New User',
+          role: 'operator',
+          password: '123456'
+        }
+      }
+    end
+
     context 'with plant_manager role' do
-      it 'should create user' do
+      before do
         plant_manager
         operator
-        
-        expect {
-          post users_url, params: {
-            user: {
-              email: 'newuser@mail.com',
-              full_name: 'New User',
-              role: 'operator',
-              password: '123456'
-            }
-          }, headers: plant_manager_headers, as: :json
-        }.to change(User, :count).by(1)
+      end
+
+      subject(:request) do
+        post users_url, params: user_params, headers: plant_manager_headers, as: :json
+      end
+
+      it 'should create user' do
+        expect { request }.to change(User, :count).by(1)
 
         expect(response).to have_http_status(:created)
-        json = JSON.parse(response.body)
         expect(json['message']).to eq('User created')
         expect(json['data']['full_name']).to eq('New User')
       end
     end
 
     context 'without plant_manager role' do
-      it 'should require plant_manager for create' do
+      before do
         plant_manager
         operator
-        
-        expect {
-          post users_url, params: {
-            user: {
-              email: 'newuser@mail.com',
-              full_name: 'New User',
-              role: 'operator',
-              password: '123456'
-            }
-          }, headers: operator_headers
-        }.not_to change(User, :count)
+      end
+
+      subject(:request) do
+        post users_url, params: user_params, headers: operator_headers
+      end
+
+      it 'should require plant_manager for create' do
+        expect { request }.not_to change(User, :count)
 
         expect([403, 422]).to include(response.status)
       end
@@ -75,11 +85,18 @@ RSpec.describe 'Users', type: :request do
   end
 
   describe 'PATCH /users/:id' do
-    it 'should update user' do
-      patch user_url(user), params: { user: { full_name: 'Updated User' } }, headers: plant_manager_headers, as: :json
+    let(:user_params) do
+      { user: { full_name: 'Updated User' } }
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    subject(:request) do
+      patch user_url(user), params: user_params, headers: plant_manager_headers, as: :json
+    end
+
+    it 'should update user' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('User updated')
 
       user.reload
@@ -88,18 +105,19 @@ RSpec.describe 'Users', type: :request do
   end
 
   describe 'DELETE /users/:id' do
-    it 'should destroy user' do
-      user_to_delete = create(:user)
-      plant_manager
-      
-      expect {
-        delete user_url(user_to_delete), headers: plant_manager_headers, as: :json
-      }.to change(User, :count).by(-1)
+    let(:user_to_delete) { create(:user) }
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    it 'should destroy user' do
+      plant_manager
+      user_id = user_to_delete.id
+
+      expect do
+        delete user_url(user_to_delete), headers: plant_manager_headers, as: :json
+      end.to change(User, :count).by(-1)
+
+      expect(response).to be_successful
       expect(json['message']).to eq('User deleted')
+      expect(User.find_by(id: user_id)).to be_nil
     end
   end
 end
-

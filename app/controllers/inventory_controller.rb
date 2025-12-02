@@ -2,13 +2,13 @@ class InventoryController < ApplicationController
   include WarehouseAccess
 
   def entry
-    params = entry_params
-    warehouse = Warehouse.find(params[:warehouse_id])
+    entry_params_hash = entry_params
+    warehouse = Warehouse.find(entry_params_hash[:warehouse_id])
     require_warehouse_access!(warehouse)
     return if performed?
 
-    product = Product.find(params[:product_id])
-    quantity = params[:quantity].to_i
+    product = Product.find(entry_params_hash[:product_id])
+    quantity = entry_params_hash[:quantity].to_i
 
     inventory = nil
     ActiveRecord::Base.transaction do
@@ -31,13 +31,13 @@ class InventoryController < ApplicationController
   end
 
   def exit
-    params = exit_params
-    warehouse = Warehouse.find(params[:warehouse_id])
+    exit_params_hash = exit_params
+    warehouse = Warehouse.find(exit_params_hash[:warehouse_id])
     require_warehouse_access!(warehouse)
     return if performed?
 
-    product = Product.find(params[:product_id])
-    quantity = params[:quantity].to_i
+    product = Product.find(exit_params_hash[:product_id])
+    quantity = exit_params_hash[:quantity].to_i
 
     inventory = nil
     ActiveRecord::Base.transaction do
@@ -63,9 +63,9 @@ class InventoryController < ApplicationController
   end
 
   def transfer
-    params = transfer_params
-    from = Warehouse.find(params[:warehouse_from_id])
-    to   = Warehouse.find(params[:warehouse_to_id])
+    transfer_params_hash = transfer_params
+    from = Warehouse.find(transfer_params_hash[:warehouse_from_id])
+    to   = Warehouse.find(transfer_params_hash[:warehouse_to_id])
 
     require_warehouse_access!(from)
     return if performed?
@@ -73,8 +73,8 @@ class InventoryController < ApplicationController
     require_warehouse_access!(to)
     return if performed?
 
-    product  = Product.find(params[:product_id])
-    quantity = params[:quantity].to_i
+    product  = Product.find(transfer_params_hash[:product_id])
+    quantity = transfer_params_hash[:quantity].to_i
 
     inv_from = nil
     inv_to = nil

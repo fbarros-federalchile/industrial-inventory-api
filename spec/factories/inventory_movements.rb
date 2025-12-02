@@ -4,8 +4,6 @@ FactoryBot.define do
     association :product
     quantity { 10 }
     movement_type { :entry }
-    warehouse_to { nil }
-    warehouse_from { nil }
   end
 end
 

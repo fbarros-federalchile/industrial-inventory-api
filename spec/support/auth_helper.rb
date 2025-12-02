@@ -6,6 +6,10 @@ module AuthHelper
     auth_headers = Devise::JWT::TestHelpers.auth_headers(headers, user)
     auth_headers
   end
+
+  def json
+    JSON.parse(response.body)
+  end
 end
 
 RSpec.configure do |config|

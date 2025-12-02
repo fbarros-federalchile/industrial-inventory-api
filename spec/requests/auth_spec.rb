@@ -6,11 +6,18 @@ RSpec.describe 'Auth', type: :request do
 
   describe 'POST /users/sign_in' do
     context 'with valid credentials' do
-      it 'should login successfully' do
-        post user_session_path, params: { user: { email: user.email, password: '123456' } }, as: :json
+      let(:login_params) do
+        { user: { email: user.email, password: '123456' } }
+      end
 
-        expect(response).to have_http_status(:success)
-        json = JSON.parse(response.body)
+      subject(:request) do
+        post user_session_path, params: login_params, as: :json
+      end
+
+      it 'should login successfully' do
+        request
+
+        expect(response).to be_successful
         expect(json['message']).to eq('Login successful')
         expect(response.headers['Authorization']).not_to be_nil
         expect(response.headers['Authorization']).to match(/^Bearer /)
@@ -33,24 +40,34 @@ RSpec.describe 'Auth', type: :request do
     end
 
     context 'with invalid credentials' do
+      let(:login_params) do
+        { user: { email: user.email, password: 'wrongpassword' } }
+      end
+
+      subject(:request) do
+        post user_session_path, params: login_params, as: :json
+      end
+
       it 'should reject login' do
-        post user_session_path, params: { user: { email: user.email, password: 'wrongpassword' } }, as: :json
+        request
 
         expect(response).to have_http_status(:unauthorized)
-        json = JSON.parse(response.body)
-        expect(json['message'].present? || json['error'].present?).to be true
+        expect(json.keys).to include('message').or include('error')
       end
     end
   end
 
   describe 'DELETE /users/sign_out' do
-    it 'should logout successfully' do
-      headers = auth_headers_for(user)
+    let(:headers) { auth_headers_for(user) }
 
+    subject(:request) do
       delete destroy_user_session_path, headers: headers, as: :json
+    end
 
-      expect(response).to have_http_status(:success)
-      json = JSON.parse(response.body)
+    it 'should logout successfully' do
+      request
+
+      expect(response).to be_successful
       expect(json['message']).to eq('Logged out successfully')
 
       token = headers['Authorization'].gsub(/^Bearer /, '')
@@ -64,4 +81,3 @@ RSpec.describe 'Auth', type: :request do
     end
   end
 end
-

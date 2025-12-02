@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :product do
     name { "Test Product" }
-    sku { "SKU001" }
+    sequence(:sku) { |n| "SKU#{n.to_s.rjust(3, '0')}" }
     description { "Test description" }
   end
 end

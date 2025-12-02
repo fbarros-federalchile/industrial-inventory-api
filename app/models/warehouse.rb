@@ -3,4 +3,6 @@ class Warehouse < ApplicationRecord
 
   has_many :warehouse_assignments
   has_many :inventory_items
+
+  validates :name, presence: true
 end

@@ -4144,3 +4144,1050 @@ Generating image variants require the image_processing gem. Please add `gem "ima
   [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
   [1m[36mInventoryMovement Create (1.5ms)[0m  [1m[32mINSERT INTO "inventory_movements" ("created_at", "movement_type", "product_id", "quantity", "updated_at", "user_id", "warehouse_from_id", "warehouse_to_id") VALUES ('2025-12-01 13:10:12.939978', 2, 23, 8, '2025-12-01 13:10:12.939978', 77, 29, 31) RETURNING "id" /*application='RailsTemplate'*/[0m
   [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35m (106.4ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (34.7ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (18.7ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35mSQL (0.4ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "inventory_items" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE TABLE "inventory_items" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "product_id" bigint NOT NULL, "quantity" integer DEFAULT 0, "updated_at" timestamp(6) NOT NULL, "warehouse_id" bigint NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (3.0ms)[0m  [1m[35mCREATE INDEX "index_inventory_items_on_product_id" ON "inventory_items" ("product_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.3ms)[0m  [1m[35mCREATE INDEX "index_inventory_items_on_warehouse_id" ON "inventory_items" ("warehouse_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "inventory_movements" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (2.7ms)[0m  [1m[35mCREATE TABLE "inventory_movements" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "movement_type" integer, "product_id" bigint NOT NULL, "quantity" integer, "updated_at" timestamp(6) NOT NULL, "user_id" bigint NOT NULL, "warehouse_from_id" integer, "warehouse_to_id" integer) /*application='RailsTemplate'*/[0m
+  [1m[35m (2.3ms)[0m  [1m[35mCREATE INDEX "index_inventory_movements_on_product_id" ON "inventory_movements" ("product_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.3ms)[0m  [1m[35mCREATE INDEX "index_inventory_movements_on_user_id" ON "inventory_movements" ("user_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "jwt_denylist" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.1ms)[0m  [1m[35mCREATE TABLE "jwt_denylist" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "exp" timestamp(6), "jti" character varying, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (2.3ms)[0m  [1m[35mCREATE INDEX "index_jwt_denylist_on_jti" ON "jwt_denylist" ("jti") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "posts" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE TABLE "posts" ("id" bigserial primary key, "content" text, "created_at" timestamp(6) NOT NULL, "title" character varying, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "products" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE TABLE "products" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "description" text, "name" character varying, "sku" character varying, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "users" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "email" character varying DEFAULT '' NOT NULL, "encrypted_password" character varying DEFAULT '' NOT NULL, "full_name" character varying, "remember_created_at" timestamp(6), "reset_password_sent_at" timestamp(6), "reset_password_token" character varying, "role" integer, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (2.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_reset_password_token" ON "users" ("reset_password_token") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "warehouse_assignments" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (2.9ms)[0m  [1m[35mCREATE TABLE "warehouse_assignments" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "user_id" bigint NOT NULL, "warehouse_id" bigint NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE INDEX "index_warehouse_assignments_on_user_id" ON "warehouse_assignments" ("user_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.2ms)[0m  [1m[35mCREATE INDEX "index_warehouse_assignments_on_warehouse_id" ON "warehouse_assignments" ("warehouse_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "warehouses" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE TABLE "warehouses" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "location" character varying, "manager_id" integer, "name" character varying NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (1.7ms)[0m  [1m[35mALTER TABLE "inventory_items" ADD CONSTRAINT "fk_rails_62d92932b7"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[35mALTER TABLE "inventory_items" ADD CONSTRAINT "fk_rails_7ace994e5c"
+FOREIGN KEY ("warehouse_id")
+  REFERENCES "warehouses" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[35mALTER TABLE "inventory_movements" ADD CONSTRAINT "fk_rails_665a2ba6d3"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.3ms)[0m  [1m[35mALTER TABLE "inventory_movements" ADD CONSTRAINT "fk_rails_547a5bb358"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[35mALTER TABLE "warehouse_assignments" ADD CONSTRAINT "fk_rails_fef972d416"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.1ms)[0m  [1m[35mALTER TABLE "warehouse_assignments" ADD CONSTRAINT "fk_rails_92256c41fc"
+FOREIGN KEY ("warehouse_id")
+  REFERENCES "warehouses" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20251201062050) /*application='RailsTemplate'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20251128185406),
+(20251128185403),
+(20251128185357),
+(20251128185354),
+(20251128185349),
+(20251128184903),
+(20251128183813),
+(20251128183747); /*application='RailsTemplate'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-12-01 13:39:35.284583', '2025-12-01 13:39:35.284586') RETURNING "key" /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.8ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '51e4439dc490baaf0980d0391c847feb6d49af33', '2025-12-01 13:39:35.288253', '2025-12-01 13:39:35.288255') RETURNING "key" /*application='RailsTemplate'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'admin@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (1.3ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-01 13:39:44.735389', 'admin@inventory.com', '$2a$12$A8yZgFNYEcv8Wm20E649TO1yp9NgkF/TeoZdvo8PjLVcOeiV7Tfsi', 'Admin Master', NULL, NULL, NULL, 0, '2025-12-01 13:39:44.735389') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (3.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-01 13:39:44.940439', 'supervisor1@inventory.com', '$2a$12$JXWDd108m.pftfWg0xhL8Ot31EAIzaUbHgZmqC32CE8.9hnS1sawW', 'Supervisor One', NULL, NULL, NULL, 1, '2025-12-01 13:39:44.940439') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (5.7ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-01 13:39:45.156055', 'supervisor2@inventory.com', '$2a$12$E2LljZTXcPGCG9eAd8H.4uuAQcJg9LNBm/CIYcHlOKCOZA2RnFMiy', 'Supervisor Two', NULL, NULL, NULL, 1, '2025-12-01 13:39:45.156055') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (2.7ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.3ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-01 13:39:45.366980', 'operator1@inventory.com', '$2a$12$eFtji4.XHOWf50hhZitb2OW1g.JBWakp/28hfq592EYj8h46toRJ.', 'Operator One', NULL, NULL, NULL, 2, '2025-12-01 13:39:45.366980') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (4.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.1ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-01 13:39:45.571816', 'operator2@inventory.com', '$2a$12$3CqXlqrwQIHh0dMzMQZRVOfN9Z0w5xwWXg2yd4gQL8PwYq9T8hU4q', 'Operator Two', NULL, NULL, NULL, 2, '2025-12-01 13:39:45.571816') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (3.3ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator3@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-01 13:39:45.781607', 'operator3@inventory.com', '$2a$12$RHt7Jw2uL5tgOoY9xpIJNOJmd0Vv9aSnG7EdAYNql5ApxIFOrt9F.', 'Operator Three', NULL, NULL, NULL, 2, '2025-12-01 13:39:45.781607') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (5.5ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.5ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'Central Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Create (1.3ms)[0m  [1m[32mINSERT INTO "warehouses" ("created_at", "location", "manager_id", "name", "updated_at") VALUES ('2025-12-01 13:39:45.802623', 'Sector A', 2, 'Central Warehouse', '2025-12-01 13:39:45.802623') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.4ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'North Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Create (1.6ms)[0m  [1m[32mINSERT INTO "warehouses" ("created_at", "location", "manager_id", "name", "updated_at") VALUES ('2025-12-01 13:39:45.808400', 'Sector B', 3, 'North Warehouse', '2025-12-01 13:39:45.808400') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.4ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'South Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Create (1.9ms)[0m  [1m[32mINSERT INTO "warehouses" ("created_at", "location", "manager_id", "name", "updated_at") VALUES ('2025-12-01 13:39:45.814007', 'Sector C', NULL, 'South Warehouse', '2025-12-01 13:39:45.814007') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.8ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (1.1ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-01 13:39:45.838190', '2025-12-01 13:39:45.838190', 4, 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.4ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (1.7ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-01 13:39:45.843908', '2025-12-01 13:39:45.843908', 4, 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.3ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 5 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (2.4ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-01 13:39:45.849134', '2025-12-01 13:39:45.849134', 5, 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.5ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 6 AND "warehouse_assignments"."warehouse_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (2.1ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-01 13:39:45.855843', '2025-12-01 13:39:45.855843', 6, 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-100' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.9ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-01 13:39:45.870394', 'Generic product 1', 'Product 1', 'SKU-100', '2025-12-01 13:39:45.870394') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-101' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (2.5ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-01 13:39:45.876816', 'Generic product 2', 'Product 2', 'SKU-101', '2025-12-01 13:39:45.876816') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-102' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (1.8ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-01 13:39:45.883582', 'Generic product 3', 'Product 3', 'SKU-102', '2025-12-01 13:39:45.883582') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (1.0ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-103' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (1.8ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-01 13:39:45.890440', 'Generic product 4', 'Product 4', 'SKU-103', '2025-12-01 13:39:45.890440') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-104' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (1.3ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-01 13:39:45.896385', 'Generic product 5', 'Product 5', 'SKU-104', '2025-12-01 13:39:45.896385') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-105' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (2.3ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-01 13:39:45.902321', 'Generic product 6', 'Product 6', 'SKU-105', '2025-12-01 13:39:45.902321') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.6ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-106' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (4.8ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-01 13:39:45.914973', 'Generic product 7', 'Product 7', 'SKU-106', '2025-12-01 13:39:45.914973') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-107' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (2.1ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-01 13:39:45.948075', 'Generic product 8', 'Product 8', 'SKU-107', '2025-12-01 13:39:45.948075') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-108' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (3.0ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-01 13:39:45.954576', 'Generic product 9', 'Product 9', 'SKU-108', '2025-12-01 13:39:45.954576') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-109' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (1.8ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-01 13:39:45.961627', 'Generic product 10', 'Product 10', 'SKU-109', '2025-12-01 13:39:45.961627') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.6ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.0ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:45.974513', 1, 30, '2025-12-01 13:39:45.974513', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.7ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.6ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:45.981344', 2, 31, '2025-12-01 13:39:45.981344', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.6ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.4ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:45.987302', 3, 32, '2025-12-01 13:39:45.987302', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:45.992652', 4, 33, '2025-12-01 13:39:45.992652', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.2ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:45.997648', 5, 34, '2025-12-01 13:39:45.997648', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 6 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:46.002729', 6, 35, '2025-12-01 13:39:46.002729', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 7 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.5ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:46.007623', 7, 36, '2025-12-01 13:39:46.007623', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:46.013038', 8, 37, '2025-12-01 13:39:46.013038', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 9 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:46.017644', 9, 38, '2025-12-01 13:39:46.017644', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.6ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:46.024188', 10, 39, '2025-12-01 13:39:46.024188', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:46.030241', 1, 30, '2025-12-01 13:39:46.030241', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:46.035807', 2, 31, '2025-12-01 13:39:46.035807', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:46.041276', 3, 32, '2025-12-01 13:39:46.041276', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:46.046281', 4, 33, '2025-12-01 13:39:46.046281', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.2ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-01 13:39:46.051055', 5, 34, '2025-12-01 13:39:46.051055', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.5ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 0 AND "inventory_movements"."warehouse_to_id" = 1 AND "inventory_movements"."product_id" = 1 AND "inventory_movements"."user_id" = 2 AND "inventory_movements"."quantity" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Create (1.2ms)[0m  [1m[32mINSERT INTO "inventory_movements" ("created_at", "movement_type", "product_id", "quantity", "updated_at", "user_id", "warehouse_from_id", "warehouse_to_id") VALUES ('2025-12-01 13:39:46.064635', 0, 1, 10, '2025-12-01 13:39:46.064635', 2, NULL, 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.5ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.9ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 1 AND "inventory_movements"."warehouse_from_id" = 2 AND "inventory_movements"."product_id" = 2 AND "inventory_movements"."user_id" = 5 AND "inventory_movements"."quantity" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Create (2.1ms)[0m  [1m[32mINSERT INTO "inventory_movements" ("created_at", "movement_type", "product_id", "quantity", "updated_at", "user_id", "warehouse_from_id", "warehouse_to_id") VALUES ('2025-12-01 13:39:46.072174', 1, 2, 5, '2025-12-01 13:39:46.072174', 5, 2, NULL) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.4ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 2 AND "inventory_movements"."warehouse_from_id" = 1 AND "inventory_movements"."warehouse_to_id" = 3 AND "inventory_movements"."product_id" = 3 AND "inventory_movements"."user_id" = 1 AND "inventory_movements"."quantity" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Create (1.3ms)[0m  [1m[32mINSERT INTO "inventory_movements" ("created_at", "movement_type", "product_id", "quantity", "updated_at", "user_id", "warehouse_from_id", "warehouse_to_id") VALUES ('2025-12-01 13:39:46.078040', 2, 3, 8, '2025-12-01 13:39:46.078040', 1, 1, 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35mSQL (0.7ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (63.5ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (23.6ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (1.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'admin@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator3@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.9ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'Central Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.4ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'North Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.3ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'South Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (1.3ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.8ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.4ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 5 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.4ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 6 AND "warehouse_assignments"."warehouse_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (1.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-100' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.8ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-101' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-102' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.8ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-103' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-104' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-105' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-106' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.7ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-107' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.8ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-108' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-109' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (1.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 6 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 7 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 9 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (1.0ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.7ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (1.0ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (1.4ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 0 AND "inventory_movements"."warehouse_to_id" = 1 AND "inventory_movements"."product_id" = 1 AND "inventory_movements"."user_id" = 2 AND "inventory_movements"."quantity" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.5ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 1 AND "inventory_movements"."warehouse_from_id" = 2 AND "inventory_movements"."product_id" = 2 AND "inventory_movements"."user_id" = 5 AND "inventory_movements"."quantity" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.4ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 2 AND "inventory_movements"."warehouse_from_id" = 1 AND "inventory_movements"."warehouse_to_id" = 3 AND "inventory_movements"."product_id" = 3 AND "inventory_movements"."user_id" = 1 AND "inventory_movements"."quantity" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (23.4ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (19.4ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[34mSELECT pg_advisory_unlock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'admin@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator3@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.8ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'Central Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.6ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'North Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.4ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'South Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (1.0ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.7ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.7ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 5 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.8ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 6 AND "warehouse_assignments"."warehouse_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.6ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-100' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.7ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-101' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.7ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-102' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.6ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-103' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-104' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.8ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-105' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.8ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-106' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.7ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-107' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-108' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-109' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.7ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.8ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 6 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 7 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 9 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.9ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (1.0ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 0 AND "inventory_movements"."warehouse_to_id" = 1 AND "inventory_movements"."product_id" = 1 AND "inventory_movements"."user_id" = 2 AND "inventory_movements"."quantity" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.7ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 1 AND "inventory_movements"."warehouse_from_id" = 2 AND "inventory_movements"."product_id" = 2 AND "inventory_movements"."user_id" = 5 AND "inventory_movements"."quantity" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.6ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 2 AND "inventory_movements"."warehouse_from_id" = 1 AND "inventory_movements"."warehouse_to_id" = 3 AND "inventory_movements"."product_id" = 3 AND "inventory_movements"."user_id" = 1 AND "inventory_movements"."quantity" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (28.5ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (23.2ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'admin@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator3@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.6ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'Central Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.7ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'North Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.7ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'South Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.9ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.5ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.9ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 5 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.8ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 6 AND "warehouse_assignments"."warehouse_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-100' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.6ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-101' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-102' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-103' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-104' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.8ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-105' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.8ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-106' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-107' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-108' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-109' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.7ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.9ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.7ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 6 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 7 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 9 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.9ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.7ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 0 AND "inventory_movements"."warehouse_to_id" = 1 AND "inventory_movements"."product_id" = 1 AND "inventory_movements"."user_id" = 2 AND "inventory_movements"."quantity" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (1.0ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 1 AND "inventory_movements"."warehouse_from_id" = 2 AND "inventory_movements"."product_id" = 2 AND "inventory_movements"."user_id" = 5 AND "inventory_movements"."quantity" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.6ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 2 AND "inventory_movements"."warehouse_from_id" = 1 AND "inventory_movements"."warehouse_to_id" = 3 AND "inventory_movements"."product_id" = 3 AND "inventory_movements"."user_id" = 1 AND "inventory_movements"."quantity" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (36.4ms)[0m  [1m[35mDROP DATABASE IF EXISTS "inventory" /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.4ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (21.6ms)[0m  [1m[35mDROP DATABASE IF EXISTS "inventory" /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (98.8ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (21.6ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35mSQL (0.5ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "inventory_items" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.9ms)[0m  [1m[35mCREATE TABLE "inventory_items" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "product_id" bigint NOT NULL, "quantity" integer DEFAULT 0, "updated_at" timestamp(6) NOT NULL, "warehouse_id" bigint NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE INDEX "index_inventory_items_on_product_id" ON "inventory_items" ("product_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.6ms)[0m  [1m[35mCREATE INDEX "index_inventory_items_on_warehouse_id" ON "inventory_items" ("warehouse_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "inventory_movements" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (2.9ms)[0m  [1m[35mCREATE TABLE "inventory_movements" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "movement_type" integer, "product_id" bigint NOT NULL, "quantity" integer, "updated_at" timestamp(6) NOT NULL, "user_id" bigint NOT NULL, "warehouse_from_id" integer, "warehouse_to_id" integer) /*application='RailsTemplate'*/[0m
+  [1m[35m (2.4ms)[0m  [1m[35mCREATE INDEX "index_inventory_movements_on_product_id" ON "inventory_movements" ("product_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.4ms)[0m  [1m[35mCREATE INDEX "index_inventory_movements_on_user_id" ON "inventory_movements" ("user_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "jwt_denylist" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.5ms)[0m  [1m[35mCREATE TABLE "jwt_denylist" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "exp" timestamp(6), "jti" character varying, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (2.4ms)[0m  [1m[35mCREATE INDEX "index_jwt_denylist_on_jti" ON "jwt_denylist" ("jti") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "posts" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.6ms)[0m  [1m[35mCREATE TABLE "posts" ("id" bigserial primary key, "content" text, "created_at" timestamp(6) NOT NULL, "title" character varying, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "products" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.3ms)[0m  [1m[35mCREATE TABLE "products" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "description" text, "name" character varying, "sku" character varying, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "users" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.5ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "email" character varying DEFAULT '' NOT NULL, "encrypted_password" character varying DEFAULT '' NOT NULL, "full_name" character varying, "remember_created_at" timestamp(6), "reset_password_sent_at" timestamp(6), "reset_password_token" character varying, "role" integer, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (2.9ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.5ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_reset_password_token" ON "users" ("reset_password_token") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "warehouse_assignments" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (3.5ms)[0m  [1m[35mCREATE TABLE "warehouse_assignments" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "user_id" bigint NOT NULL, "warehouse_id" bigint NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (3.6ms)[0m  [1m[35mCREATE INDEX "index_warehouse_assignments_on_user_id" ON "warehouse_assignments" ("user_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.4ms)[0m  [1m[35mCREATE INDEX "index_warehouse_assignments_on_warehouse_id" ON "warehouse_assignments" ("warehouse_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "warehouses" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.5ms)[0m  [1m[35mCREATE TABLE "warehouses" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "location" character varying, "manager_id" integer, "name" character varying NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (1.7ms)[0m  [1m[35mALTER TABLE "inventory_items" ADD CONSTRAINT "fk_rails_62d92932b7"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.3ms)[0m  [1m[35mALTER TABLE "inventory_items" ADD CONSTRAINT "fk_rails_7ace994e5c"
+FOREIGN KEY ("warehouse_id")
+  REFERENCES "warehouses" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.4ms)[0m  [1m[35mALTER TABLE "inventory_movements" ADD CONSTRAINT "fk_rails_665a2ba6d3"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.4ms)[0m  [1m[35mALTER TABLE "inventory_movements" ADD CONSTRAINT "fk_rails_547a5bb358"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.4ms)[0m  [1m[35mALTER TABLE "warehouse_assignments" ADD CONSTRAINT "fk_rails_fef972d416"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.3ms)[0m  [1m[35mALTER TABLE "warehouse_assignments" ADD CONSTRAINT "fk_rails_92256c41fc"
+FOREIGN KEY ("warehouse_id")
+  REFERENCES "warehouses" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (4.2ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20251201062050) /*application='RailsTemplate'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20251128185406),
+(20251128185403),
+(20251128185357),
+(20251128185354),
+(20251128185349),
+(20251128184903),
+(20251128183813),
+(20251128183747); /*application='RailsTemplate'*/[0m
+  [1m[35m (4.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-12-02 04:13:23.574499', '2025-12-02 04:13:23.574502') RETURNING "key" /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '51e4439dc490baaf0980d0391c847feb6d49af33', '2025-12-02 04:13:23.578541', '2025-12-02 04:13:23.578543') RETURNING "key" /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[34mSELECT pg_advisory_unlock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.3ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'admin@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (1.3ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 04:13:29.655184', 'admin@inventory.com', '$2a$12$iDtOY/1ufOEzthlfn3/uYOnUI7mnjikEBPVoOVJSlN8sH9tqNOE1q', 'Admin Master', NULL, NULL, NULL, 0, '2025-12-02 04:13:29.655184') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (6.3ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.8ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (4.6ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 04:13:29.910201', 'supervisor1@inventory.com', '$2a$12$XhzTCQ0YU6fiEJACxFghN.lOVS.K6qOtmdiANObjHjRGQtkzvGO5.', 'Supervisor One', NULL, NULL, NULL, 1, '2025-12-02 04:13:29.910201') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (6.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.7ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 04:13:30.133056', 'supervisor2@inventory.com', '$2a$12$3hPZQU52HQe4gLGZDWty9ekPO5eP7YgyDW2usGIxmAZWEMT/kcp/6', 'Supervisor Two', NULL, NULL, NULL, 1, '2025-12-02 04:13:30.133056') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (4.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.6ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 04:13:30.340300', 'operator1@inventory.com', '$2a$12$oVqGUYrcExGTWFuDbicEsONK2cxz26YaWPaz/jeM6RK7gBYcuy0FG', 'Operator One', NULL, NULL, NULL, 2, '2025-12-02 04:13:30.340300') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (6.7ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.6ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 04:13:30.551864', 'operator2@inventory.com', '$2a$12$S8HPJP3z3O3748uF1w1UC.sD1dPhMbayeacqRCZriS4XpVma/bnWq', 'Operator Two', NULL, NULL, NULL, 2, '2025-12-02 04:13:30.551864') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (6.2ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator3@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.8ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 04:13:30.760967', 'operator3@inventory.com', '$2a$12$o/cefJYpaWaLo2zVLd5yDORa20cMwBxSDtZHnEyquzL6ouM4Rw0w2', 'Operator Three', NULL, NULL, NULL, 2, '2025-12-02 04:13:30.760967') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (6.3ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.6ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'Central Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Create (0.8ms)[0m  [1m[32mINSERT INTO "warehouses" ("created_at", "location", "manager_id", "name", "updated_at") VALUES ('2025-12-02 04:13:30.782392', 'Sector A', 2, 'Central Warehouse', '2025-12-02 04:13:30.782392') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.4ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'North Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Create (1.4ms)[0m  [1m[32mINSERT INTO "warehouses" ("created_at", "location", "manager_id", "name", "updated_at") VALUES ('2025-12-02 04:13:30.787544', 'Sector B', 3, 'North Warehouse', '2025-12-02 04:13:30.787544') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.5ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'South Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Create (2.7ms)[0m  [1m[32mINSERT INTO "warehouses" ("created_at", "location", "manager_id", "name", "updated_at") VALUES ('2025-12-02 04:13:30.793358', 'Sector C', NULL, 'South Warehouse', '2025-12-02 04:13:30.793358') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.6ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (1.1ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-02 04:13:30.817675', '2025-12-02 04:13:30.817675', 4, 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.5ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (2.3ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-02 04:13:30.823795', '2025-12-02 04:13:30.823795', 4, 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.9ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 5 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (2.3ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-02 04:13:30.831964', '2025-12-02 04:13:30.831964', 5, 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.5ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 6 AND "warehouse_assignments"."warehouse_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (1.9ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-02 04:13:30.839227', '2025-12-02 04:13:30.839227', 6, 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-100' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-100' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.6ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 04:13:30.852978', 'Generic product 1', 'Product 1', 'SKU-100', '2025-12-02 04:13:30.852978') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-101' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (3.0ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-101' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.6ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 04:13:30.862497', 'Generic product 2', 'Product 2', 'SKU-101', '2025-12-02 04:13:30.862497') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.5ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-102' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (2.1ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-102' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.5ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 04:13:30.871820', 'Generic product 3', 'Product 3', 'SKU-102', '2025-12-02 04:13:30.871820') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-103' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-103' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.5ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 04:13:30.879246', 'Generic product 4', 'Product 4', 'SKU-103', '2025-12-02 04:13:30.879246') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-104' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.8ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-104' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.6ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 04:13:30.890793', 'Generic product 5', 'Product 5', 'SKU-104', '2025-12-02 04:13:30.890793') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (1.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-105' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.6ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-105' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.6ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 04:13:30.921089', 'Generic product 6', 'Product 6', 'SKU-105', '2025-12-02 04:13:30.921089') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-106' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.9ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-106' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.5ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 04:13:30.929120', 'Generic product 7', 'Product 7', 'SKU-106', '2025-12-02 04:13:30.929120') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-107' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.5ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-107' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.4ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 04:13:30.936270', 'Generic product 8', 'Product 8', 'SKU-107', '2025-12-02 04:13:30.936270') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-108' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-108' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.4ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 04:13:30.943308', 'Generic product 9', 'Product 9', 'SKU-108', '2025-12-02 04:13:30.943308') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-109' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.5ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-109' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.4ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 04:13:30.949859', 'Generic product 10', 'Product 10', 'SKU-109', '2025-12-02 04:13:30.949859') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.8ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:30.961262', 1, 30, '2025-12-02 04:13:30.961262', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.7ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:30.966591', 2, 31, '2025-12-02 04:13:30.966591', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.6ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (2.5ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:30.973206', 3, 32, '2025-12-02 04:13:30.973206', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.7ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (2.2ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:30.981458', 4, 33, '2025-12-02 04:13:30.981458', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.5ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:30.988791', 5, 34, '2025-12-02 04:13:30.988791', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 6 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.5ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:30.994019', 6, 35, '2025-12-02 04:13:30.994019', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 7 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.8ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:31.001861', 7, 36, '2025-12-02 04:13:31.001861', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.6ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:31.008138', 8, 37, '2025-12-02 04:13:31.008138', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 9 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.6ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:31.014345', 9, 38, '2025-12-02 04:13:31.014345', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.6ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:31.020566', 10, 39, '2025-12-02 04:13:31.020566', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.4ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:31.026340', 1, 30, '2025-12-02 04:13:31.026340', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.5ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:31.031950', 2, 31, '2025-12-02 04:13:31.031950', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:31.037642', 3, 32, '2025-12-02 04:13:31.037642', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.5ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:31.042878', 4, 33, '2025-12-02 04:13:31.042878', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.4ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 04:13:31.048592', 5, 34, '2025-12-02 04:13:31.048592', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.5ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 0 AND "inventory_movements"."warehouse_to_id" = 1 AND "inventory_movements"."product_id" = 1 AND "inventory_movements"."user_id" = 2 AND "inventory_movements"."quantity" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Create (0.9ms)[0m  [1m[32mINSERT INTO "inventory_movements" ("created_at", "movement_type", "product_id", "quantity", "updated_at", "user_id", "warehouse_from_id", "warehouse_to_id") VALUES ('2025-12-02 04:13:31.062159', 0, 1, 10, '2025-12-02 04:13:31.062159', 2, NULL, 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.6ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 1 AND "inventory_movements"."warehouse_from_id" = 2 AND "inventory_movements"."product_id" = 2 AND "inventory_movements"."user_id" = 5 AND "inventory_movements"."quantity" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Create (1.9ms)[0m  [1m[32mINSERT INTO "inventory_movements" ("created_at", "movement_type", "product_id", "quantity", "updated_at", "user_id", "warehouse_from_id", "warehouse_to_id") VALUES ('2025-12-02 04:13:31.068241', 1, 2, 5, '2025-12-02 04:13:31.068241', 5, 2, NULL) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.8ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 2 AND "inventory_movements"."warehouse_from_id" = 1 AND "inventory_movements"."warehouse_to_id" = 3 AND "inventory_movements"."product_id" = 3 AND "inventory_movements"."user_id" = 1 AND "inventory_movements"."quantity" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Create (2.0ms)[0m  [1m[32mINSERT INTO "inventory_movements" ("created_at", "movement_type", "product_id", "quantity", "updated_at", "user_id", "warehouse_from_id", "warehouse_to_id") VALUES ('2025-12-02 04:13:31.077261', 2, 3, 8, '2025-12-02 04:13:31.077261', 1, 1, 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (1.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (48.6ms)[0m  [1m[35mDROP DATABASE IF EXISTS "inventory" /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (19.0ms)[0m  [1m[35mDROP DATABASE IF EXISTS "inventory" /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (111.0ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35m (18.6ms)[0m  [1m[35mCREATE DATABASE "inventory" ENCODING = 'unicode' /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[35mSQL (0.4ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql" SCHEMA pg_catalog /*application='RailsTemplate'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "inventory_items" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.4ms)[0m  [1m[35mCREATE TABLE "inventory_items" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "product_id" bigint NOT NULL, "quantity" integer DEFAULT 0, "updated_at" timestamp(6) NOT NULL, "warehouse_id" bigint NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (2.3ms)[0m  [1m[35mCREATE INDEX "index_inventory_items_on_product_id" ON "inventory_items" ("product_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.7ms)[0m  [1m[35mCREATE INDEX "index_inventory_items_on_warehouse_id" ON "inventory_items" ("warehouse_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "inventory_movements" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE TABLE "inventory_movements" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "movement_type" integer, "product_id" bigint NOT NULL, "quantity" integer, "updated_at" timestamp(6) NOT NULL, "user_id" bigint NOT NULL, "warehouse_from_id" integer, "warehouse_to_id" integer) /*application='RailsTemplate'*/[0m
+  [1m[35m (2.2ms)[0m  [1m[35mCREATE INDEX "index_inventory_movements_on_product_id" ON "inventory_movements" ("product_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.2ms)[0m  [1m[35mCREATE INDEX "index_inventory_movements_on_user_id" ON "inventory_movements" ("user_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "jwt_denylist" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE TABLE "jwt_denylist" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "exp" timestamp(6), "jti" character varying, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (2.3ms)[0m  [1m[35mCREATE INDEX "index_jwt_denylist_on_jti" ON "jwt_denylist" ("jti") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "posts" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.1ms)[0m  [1m[35mCREATE TABLE "posts" ("id" bigserial primary key, "content" text, "created_at" timestamp(6) NOT NULL, "title" character varying, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "products" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (3.8ms)[0m  [1m[35mCREATE TABLE "products" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "description" text, "name" character varying, "sku" character varying, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "users" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (4.0ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "email" character varying DEFAULT '' NOT NULL, "encrypted_password" character varying DEFAULT '' NOT NULL, "full_name" character varying, "remember_created_at" timestamp(6), "reset_password_sent_at" timestamp(6), "reset_password_token" character varying, "role" integer, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (2.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_reset_password_token" ON "users" ("reset_password_token") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "warehouse_assignments" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (2.5ms)[0m  [1m[35mCREATE TABLE "warehouse_assignments" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, "user_id" bigint NOT NULL, "warehouse_id" bigint NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (2.2ms)[0m  [1m[35mCREATE INDEX "index_warehouse_assignments_on_user_id" ON "warehouse_assignments" ("user_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (2.1ms)[0m  [1m[35mCREATE INDEX "index_warehouse_assignments_on_warehouse_id" ON "warehouse_assignments" ("warehouse_id") /*application='RailsTemplate'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "warehouses" CASCADE /*application='RailsTemplate'*/[0m
+  [1m[35m (5.2ms)[0m  [1m[35mCREATE TABLE "warehouses" ("id" bigserial primary key, "created_at" timestamp(6) NOT NULL, "location" character varying, "manager_id" integer, "name" character varying NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[35m (1.8ms)[0m  [1m[35mALTER TABLE "inventory_items" ADD CONSTRAINT "fk_rails_62d92932b7"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[35mALTER TABLE "inventory_items" ADD CONSTRAINT "fk_rails_7ace994e5c"
+FOREIGN KEY ("warehouse_id")
+  REFERENCES "warehouses" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.3ms)[0m  [1m[35mALTER TABLE "inventory_movements" ADD CONSTRAINT "fk_rails_665a2ba6d3"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.4ms)[0m  [1m[35mALTER TABLE "inventory_movements" ADD CONSTRAINT "fk_rails_547a5bb358"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[35mALTER TABLE "warehouse_assignments" ADD CONSTRAINT "fk_rails_fef972d416"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (1.1ms)[0m  [1m[35mALTER TABLE "warehouse_assignments" ADD CONSTRAINT "fk_rails_92256c41fc"
+FOREIGN KEY ("warehouse_id")
+  REFERENCES "warehouses" ("id")
+ /*application='RailsTemplate'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20251201062050) /*application='RailsTemplate'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20251128185406),
+(20251128185403),
+(20251128185357),
+(20251128185354),
+(20251128185349),
+(20251128184903),
+(20251128183813),
+(20251128183747); /*application='RailsTemplate'*/[0m
+  [1m[35m (4.1ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-12-02 12:19:15.128723', '2025-12-02 12:19:15.128725') RETURNING "key" /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'schema_sha1' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.8ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '51e4439dc490baaf0980d0391c847feb6d49af33', '2025-12-02 12:19:15.132513', '2025-12-02 12:19:15.132515') RETURNING "key" /*application='RailsTemplate'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(6103990896674070750) /*application='RailsTemplate'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO public /*application='RailsTemplate'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='RailsTemplate'*/[0m
+[dotenv] Set [36mRAILS_ENV[0m, [36mDB_HOST[0m, [36mDB_PORT[0m, [36mDB_NAME[0m, [36mDB_USERNAME[0m, and [36mDB_PASSWORD[0m
+[dotenv] Loaded [33m.env[0m
+Generating image variants require the image_processing gem. Please add `gem "image_processing", "~> 1.2"` to your Gemfile or set `config.active_storage.variant_processor = :disabled`.
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'admin@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (1.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 12:19:19.688138', 'admin@inventory.com', '$2a$12$4vdPwngT8m4FpFGxRD2YAuY/BC1SCjsEedRdBOqtfo.4IH4Rwgx2O', 'Admin Master', NULL, NULL, NULL, 0, '2025-12-02 12:19:19.688138') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (3.7ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.2ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 12:19:19.888275', 'supervisor1@inventory.com', '$2a$12$Y.lIjnLKy33zihaQZahfZ.6ueu1Xy.JsZHD/tDGBY3sy1QK0MZ8ri', 'Supervisor One', NULL, NULL, NULL, 1, '2025-12-02 12:19:19.888275') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (6.3ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'supervisor2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.2ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 12:19:20.090041', 'supervisor2@inventory.com', '$2a$12$YQ1r4rphnOaFdQr..0qLVeVbVY1hNqOtLiEcjD8tswAExh0SL6tcy', 'Supervisor Two', NULL, NULL, NULL, 1, '2025-12-02 12:19:20.090041') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (4.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator1@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.0ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 12:19:20.290703', 'operator1@inventory.com', '$2a$12$M/V8zzfP7sOF1vQ9fHEYKeHJFZ14yo..xtiBHgKNYVy0tI8jmAjoO', 'Operator One', NULL, NULL, NULL, 2, '2025-12-02 12:19:20.290703') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (5.2ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator2@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.2ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 12:19:20.491978', 'operator2@inventory.com', '$2a$12$5KKW1RwUMKpzi/yxy/.N/OAn2yQ0LJrtSdhRXPOZ/a6vU6BOReVTe', 'Operator Two', NULL, NULL, NULL, 2, '2025-12-02 12:19:20.491978') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = 'operator3@inventory.com' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mUser Create (2.2ms)[0m  [1m[32mINSERT INTO "users" ("created_at", "email", "encrypted_password", "full_name", "remember_created_at", "reset_password_sent_at", "reset_password_token", "role", "updated_at") VALUES ('2025-12-02 12:19:20.690594', 'operator3@inventory.com', '$2a$12$ZWFeR2rb7lQ0UFbh3//TzOMvCzev2QTinP86P9lJXGw2kteVPJU8W', 'Operator Three', NULL, NULL, NULL, 2, '2025-12-02 12:19:20.690594') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (6.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.5ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'Central Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Create (1.2ms)[0m  [1m[32mINSERT INTO "warehouses" ("created_at", "location", "manager_id", "name", "updated_at") VALUES ('2025-12-02 12:19:20.712093', 'Sector A', 2, 'Central Warehouse', '2025-12-02 12:19:20.712093') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (2.2ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.6ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'North Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Create (1.4ms)[0m  [1m[32mINSERT INTO "warehouses" ("created_at", "location", "manager_id", "name", "updated_at") VALUES ('2025-12-02 12:19:20.720005', 'Sector B', 3, 'North Warehouse', '2025-12-02 12:19:20.720005') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Load (0.3ms)[0m  [1m[34mSELECT "warehouses".* FROM "warehouses" WHERE "warehouses"."name" = 'South Warehouse' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouse Create (1.2ms)[0m  [1m[32mINSERT INTO "warehouses" ("created_at", "location", "manager_id", "name", "updated_at") VALUES ('2025-12-02 12:19:20.724863', 'Sector C', NULL, 'South Warehouse', '2025-12-02 12:19:20.724863') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.5ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (0.9ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-02 12:19:20.744532', '2025-12-02 12:19:20.744532', 4, 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.4ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Exists? (2.1ms)[0m  [1m[34mSELECT 1 AS one FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 4 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (0.6ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-02 12:19:20.753112', '2025-12-02 12:19:20.753112', 4, 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.4ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 5 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 5 AND "warehouse_assignments"."warehouse_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (0.4ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-02 12:19:20.759974', '2025-12-02 12:19:20.759974', 5, 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Load (0.3ms)[0m  [1m[34mSELECT "warehouse_assignments".* FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 6 AND "warehouse_assignments"."warehouse_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "warehouse_assignments" WHERE "warehouse_assignments"."user_id" = 6 AND "warehouse_assignments"."warehouse_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mWarehouseAssignment Create (0.4ms)[0m  [1m[32mINSERT INTO "warehouse_assignments" ("created_at", "updated_at", "user_id", "warehouse_id") VALUES ('2025-12-02 12:19:20.765971', '2025-12-02 12:19:20.765971', 6, 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-100' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-100' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.6ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 12:19:20.777454', 'Generic product 1', 'Product 1', 'SKU-100', '2025-12-02 12:19:20.777454') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.7ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-101' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.5ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-101' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.6ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 12:19:20.786293', 'Generic product 2', 'Product 2', 'SKU-101', '2025-12-02 12:19:20.786293') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.4ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-102' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-102' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.4ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 12:19:20.793603', 'Generic product 3', 'Product 3', 'SKU-102', '2025-12-02 12:19:20.793603') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (3.1ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.6ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-103' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (2.5ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-103' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.5ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 12:19:20.807098', 'Generic product 4', 'Product 4', 'SKU-103', '2025-12-02 12:19:20.807098') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.9ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-104' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-104' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.5ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 12:19:20.834995', 'Generic product 5', 'Product 5', 'SKU-104', '2025-12-02 12:19:20.834995') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-105' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.8ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-105' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.3ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 12:19:20.842068', 'Generic product 6', 'Product 6', 'SKU-105', '2025-12-02 12:19:20.842068') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-106' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-106' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.4ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 12:19:20.848222', 'Generic product 7', 'Product 7', 'SKU-106', '2025-12-02 12:19:20.848222') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-107' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-107' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.4ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 12:19:20.854554', 'Generic product 8', 'Product 8', 'SKU-107', '2025-12-02 12:19:20.854554') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-108' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.6ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-108' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.3ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 12:19:20.860510', 'Generic product 9', 'Product 9', 'SKU-108', '2025-12-02 12:19:20.860510') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."sku" = 'SKU-109' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."sku" = 'SKU-109' LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mProduct Create (0.3ms)[0m  [1m[32mINSERT INTO "products" ("created_at", "description", "name", "sku", "updated_at") VALUES ('2025-12-02 12:19:20.866303', 'Generic product 10', 'Product 10', 'SKU-109', '2025-12-02 12:19:20.866303') RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.5ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (1.5ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.878542', 1, 30, '2025-12-02 12:19:20.878542', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.6ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.6ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.5ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.888169', 2, 31, '2025-12-02 12:19:20.888169', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.4ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.894778', 3, 32, '2025-12-02 12:19:20.894778', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (3.3ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.4ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.902905', 4, 33, '2025-12-02 12:19:20.902905', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.6ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 1 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.4ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.909913', 5, 34, '2025-12-02 12:19:20.909913', 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 6 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 6 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.5ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.917170', 6, 35, '2025-12-02 12:19:20.917170', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 7 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.6ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 7 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.4ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.923549', 7, 36, '2025-12-02 12:19:20.923549', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.929795', 8, 37, '2025-12-02 12:19:20.929795', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 9 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 9 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.936117', 9, 38, '2025-12-02 12:19:20.936117', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 2 AND "inventory_items"."product_id" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.941947', 10, 39, '2025-12-02 12:19:20.941947', 2) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.4ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 1 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.4ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.948024', 1, 30, '2025-12-02 12:19:20.948024', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 2 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.953903', 2, 31, '2025-12-02 12:19:20.953903', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 3 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.3ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.959907', 3, 32, '2025-12-02 12:19:20.959907', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 4 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.4ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.967713', 4, 33, '2025-12-02 12:19:20.967713', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Load (0.3ms)[0m  [1m[34mSELECT "inventory_items".* FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Exists? (2.0ms)[0m  [1m[34mSELECT 1 AS one FROM "inventory_items" WHERE "inventory_items"."warehouse_id" = 3 AND "inventory_items"."product_id" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryItem Create (0.4ms)[0m  [1m[32mINSERT INTO "inventory_items" ("created_at", "product_id", "quantity", "updated_at", "warehouse_id") VALUES ('2025-12-02 12:19:20.974292', 5, 34, '2025-12-02 12:19:20.974292', 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.5ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 0 AND "inventory_movements"."warehouse_to_id" = 1 AND "inventory_movements"."product_id" = 1 AND "inventory_movements"."user_id" = 2 AND "inventory_movements"."quantity" = 10 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Create (1.7ms)[0m  [1m[32mINSERT INTO "inventory_movements" ("created_at", "movement_type", "product_id", "quantity", "updated_at", "user_id", "warehouse_from_id", "warehouse_to_id") VALUES ('2025-12-02 12:19:20.987336', 0, 1, 10, '2025-12-02 12:19:20.987336', 2, NULL, 1) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.4ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 1 AND "inventory_movements"."warehouse_from_id" = 2 AND "inventory_movements"."product_id" = 2 AND "inventory_movements"."user_id" = 5 AND "inventory_movements"."quantity" = 5 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Create (1.5ms)[0m  [1m[32mINSERT INTO "inventory_movements" ("created_at", "movement_type", "product_id", "quantity", "updated_at", "user_id", "warehouse_from_id", "warehouse_to_id") VALUES ('2025-12-02 12:19:20.994387', 1, 2, 5, '2025-12-02 12:19:20.994387', 5, 2, NULL) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Load (0.6ms)[0m  [1m[34mSELECT "inventory_movements".* FROM "inventory_movements" WHERE "inventory_movements"."movement_type" = 2 AND "inventory_movements"."warehouse_from_id" = 1 AND "inventory_movements"."warehouse_to_id" = 3 AND "inventory_movements"."product_id" = 3 AND "inventory_movements"."user_id" = 1 AND "inventory_movements"."quantity" = 8 LIMIT 1 /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN /*application='RailsTemplate'*/[0m
+  [1m[36mInventoryMovement Create (1.4ms)[0m  [1m[32mINSERT INTO "inventory_movements" ("created_at", "movement_type", "product_id", "quantity", "updated_at", "user_id", "warehouse_from_id", "warehouse_to_id") VALUES ('2025-12-02 12:19:21.000080', 2, 3, 8, '2025-12-02 12:19:21.000080', 1, 1, 3) RETURNING "id" /*application='RailsTemplate'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='RailsTemplate'*/[0m
